@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Plus, X, MapPin, Pencil, ChevronDown, ChevronUp } from 'lucide-react';
+import { Plus, X, MapPin, Pencil, ChevronDown, ChevronUp, Trash2 } from 'lucide-react';
 import { Input } from './ui/Input';
 import { Label } from './ui/Label';
-import { Select } from './ui/Select';
+import { CustomDropdown } from './ui/CustomDropdown';
 import { Button } from './ui/Button';
 interface BillingAddress {
   street: string;
@@ -122,23 +122,23 @@ function Modal({
         className="absolute inset-0 bg-black/30 backdrop-blur-sm"
         onClick={onClose} />
 
-      <div className="relative bg-[#FAF8F5] rounded-none shadow-xl border border-[#D8CEC1] w-[calc(100vw-2rem)] max-w-3xl mx-4 sm:mx-6 p-4 sm:p-6 animate-in">
-        <div className="flex items-center justify-between mb-5">
+      <div className="relative bg-[#FAF8F5] rounded-none shadow-xl border border-[#D8CEC1] w-[calc(100vw-2rem)] max-w-3xl mx-4 sm:mx-6 p-5 sm:p-6 min-w-0 overflow-hidden">
+        <div className="flex items-center justify-between gap-3 mb-5 min-w-0">
           <h3
             style={{
               fontFamily: "'Cormorant Garamond', serif"
             }}
-            className="text-2xl font-normal text-[#2C363F]">
+            className="text-xl sm:text-2xl font-normal text-[#2C363F] truncate min-w-0">
             {title}
           </h3>
           <button
             onClick={onClose}
-            className="text-[#2C363F] hover:opacity-80 transition-opacity"
+            className="text-[#2C363F] hover:opacity-80 transition-opacity flex-shrink-0"
             aria-label="Close">
             <X className="h-5 w-5" />
           </button>
         </div>
-        {children}
+        <div className="max-h-[70vh] overflow-y-auto overflow-x-hidden px-4 py-3 sm:px-5 sm:py-4 md:px-0 md:py-0 min-w-0">{children}</div>
       </div>
     </div>);
 
@@ -174,15 +174,15 @@ function BillingAddressDropdown({
       <button
         type="button"
         onClick={() => setIsOpen((o) => !o)}
-        className="w-full flex items-center justify-between gap-2 h-[48px] pl-3 pr-3 py-3 text-left text-sm font-sans text-[#1C1C28] bg-white border-[0.5px] border-[#D8CEC1] rounded-none focus:outline-none"
+        className="w-full flex items-center justify-between gap-2 h-[48px] px-3 py-3 text-left text-sm font-sans text-[#1C1C28] bg-white border-[0.5px] border-[#D8CEC1] rounded-none focus:outline-none min-w-0 overflow-hidden"
       >
-        <span className={selectedId ? '' : 'text-gray-500'}>{displayValue}</span>
+        <span className={`truncate min-w-0 ${selectedId ? '' : 'text-gray-500'}`}>{displayValue}</span>
         <span className="flex items-center justify-center shrink-0 text-[#1C1C28]" aria-hidden>
-          {isOpen ? <ChevronUp className="h-5 w-5" strokeWidth={2} /> : <ChevronDown className="h-5 w-5" strokeWidth={2} />}
+          {isOpen ? <ChevronUp className="h-4 w-4 sm:h-4 sm:w-4 md:h-5 md:w-5" strokeWidth={2} /> : <ChevronDown className="h-4 w-4 sm:h-4 sm:w-4 md:h-5 md:w-5" strokeWidth={2} />}
         </span>
       </button>
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 z-10 mt-0 border border-t-0 border-[0.5px] border-[#D8CEC1] rounded-none bg-white shadow-md max-h-64 overflow-y-auto overflow-x-hidden overscroll-contain">
+        <div className="absolute top-full left-0 right-0 z-10 mt-0 border border-t-0 border-[0.5px] border-[#D8CEC1] rounded-none bg-white shadow-md max-h-48 sm:max-h-56 md:max-h-64 overflow-y-auto overflow-x-hidden overscroll-contain">
           {addresses.map((addr) => {
             const label = `${addr.street}, ${addr.city}, ${addr.state} ${addr.zip}`.replace(/,\s*,/g, ',').trim();
             return (
@@ -195,7 +195,7 @@ function BillingAddressDropdown({
                 }}
                 className="w-full flex items-center px-3 h-[48px] text-left text-sm font-sans text-[#1C1C28] bg-white hover:bg-[#EAE6E0] transition-colors"
               >
-                {label}
+                <span className="truncate min-w-0">{label}</span>
               </button>
             );
           })}
@@ -248,7 +248,7 @@ function CardForm({
 
 
 
-}: {card: Omit<CardData, 'id'>;onChange: (field: string, value: string | boolean | BillingAddress) => void;onSave: () => void;onCancel: () => void;saveLabel: string;showDefault?: boolean;savedAddresses?: {id: string;label: string;street: string;apartment: string;city: string;state: string;zip: string;country: string;isDefault: boolean;}[];selectedBillingAddressId?: string;onSelectBillingAddress?: (id: string) => void;onAddNewAddress?: () => void;}) {
+}: {card: Omit<CardData, 'id'>;onChange: (field: string, value: string | boolean | BillingAddress) => void;onSave: () => void;onCancel?: () => void;saveLabel: string;showDefault?: boolean;savedAddresses?: {id: string;label: string;street: string;apartment: string;city: string;state: string;zip: string;country: string;isDefault: boolean;}[];selectedBillingAddressId?: string;onSelectBillingAddress?: (id: string) => void;onAddNewAddress?: () => void;}) {
   const updateBilling = (field: keyof BillingAddress, value: string) => {
     onChange('billingAddress', {
       ...card.billingAddress,
@@ -426,14 +426,13 @@ function CardForm({
                   </div>
                   <div>
                     <Label required className="text-[#A89582]">Country</Label>
-                    <Select
+                    <CustomDropdown
                       value={card.billingAddress.country}
-                      onChange={(e) => updateBilling('country', e.target.value)}
-                      className={profileInputClass}>
-                      {COUNTRIES.map((c) =>
-                        <option key={c} value={c}>{c}</option>
-                      )}
-                    </Select>
+                      onChange={(v) => updateBilling('country', v)}
+                      options={COUNTRIES.map((c) => ({ value: c, label: c }))}
+                      placeholder="Select a country"
+                      matchFieldSize
+                    />
                   </div>
                 </div>
               </div>
@@ -444,17 +443,10 @@ function CardForm({
       </div>
 
       {/* Buttons */}
-      <div className="mt-6 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <Button onClick={onSave}>
-            {saveLabel}
-          </Button>
-          <button
-            onClick={onCancel}
-            className="ml-12 font-sans font-normal uppercase tracking-[2px] text-[14px] text-[#A0A0A0] hover:text-[#2C363F] transition-colors">
-            Cancel
-          </button>
-        </div>
+      <div className="mt-6 flex items-center gap-4 sm:gap-6 px-4 sm:px-5 md:px-4">
+        <Button onClick={onSave}>
+          {saveLabel}
+        </Button>
       </div>
     </div>);
 
@@ -842,7 +834,7 @@ export function PaymentDetailsTab({
         title="Edit Card">
 
         {editingCard &&
-        <div className="max-h-[70vh] overflow-y-auto">
+        <>
             <CardForm
             card={editingCard}
             onChange={(field, value) =>
@@ -864,16 +856,17 @@ export function PaymentDetailsTab({
             } />
 
             {cards.length > 1 &&
-          <div className="mt-4 pt-4 border-t border-[#D8CEC1] flex justify-end">
+          <div className="mt-6 pt-4 border-t border-[#D8CEC1] flex justify-end px-4 sm:px-5 md:px-4">
                 <button
               onClick={() => removeCard(editingCard.id)}
-              className="text-xs font-medium text-red-400 hover:text-red-600 transition-colors uppercase tracking-[0.1em]">
-
-                  Delete Card
+              className="shrink-0 p-2 text-red-500 hover:text-red-600 hover:bg-red-50 transition-colors rounded-none md:flex md:items-center md:gap-2 md:py-2 md:px-0 md:bg-transparent md:hover:bg-transparent md:text-red-400 md:hover:text-red-600"
+              aria-label="Delete card">
+              <Trash2 className="h-5 w-5 md:h-4 md:w-4" />
+              <span className="hidden md:inline text-xs font-medium uppercase tracking-[0.1em]">Delete Card</span>
                 </button>
               </div>
           }
-          </div>
+        </>
         }
       </Modal>
 
@@ -1008,25 +1001,18 @@ export function PaymentDetailsTab({
             </div>
             <div>
               <Label required>Country</Label>
-              <Select
+              <CustomDropdown
                 value={newAddress.country}
-                onChange={(e) =>
-                setNewAddress({
-                  ...newAddress,
-                  country: e.target.value
-                })
+                onChange={(v) =>
+                  setNewAddress({
+                    ...newAddress,
+                    country: v
+                  })
                 }
-                className="py-3">
-
-                <option value="" disabled>
-                  Select a country
-                </option>
-                {COUNTRIES.map((c) =>
-                <option key={c} value={c}>
-                    {c}
-                  </option>
-                )}
-              </Select>
+                options={COUNTRIES.map((c) => ({ value: c, label: c }))}
+                placeholder="Select a country"
+                matchFieldSize
+              />
             </div>
           </div>
         </div>

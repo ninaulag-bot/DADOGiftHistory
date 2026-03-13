@@ -226,15 +226,15 @@ function ReceiptModal({
     }
   };
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-5 sm:p-6 md:p-8 overflow-y-auto">
       <div
         className="absolute inset-0 bg-black/30 backdrop-blur-sm"
         onClick={onClose} />
 
-      <div className="relative bg-[#FAF8F5] rounded-none shadow-xl border border-[#D8CEC1] w-[calc(100vw-2rem)] max-w-lg mx-4 sm:mx-6 p-4 sm:p-6">
+      <div className="relative bg-[#FAF8F5] rounded-none shadow-xl border border-[#D8CEC1] w-full max-w-lg min-w-0 p-5 sm:p-6 md:p-8">
         {/* Header */}
-        <div className="flex items-start justify-between mb-6">
-          <div>
+        <div className="flex items-start justify-between gap-3 mb-6">
+          <div className="min-w-0 flex-1">
             <h3
               style={{
                 fontFamily: "'Cormorant Garamond', serif"
@@ -248,25 +248,25 @@ function ReceiptModal({
           </div>
           <button
             onClick={onClose}
-            className="text-[#8A8A8A] hover:text-[#1C1C28] transition-colors p-1">
+            className="flex-shrink-0 text-[#8A8A8A] hover:text-[#1C1C28] transition-colors p-1">
 
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="max-h-[70vh] overflow-y-auto">
+        <div className="max-h-[70vh] overflow-y-auto min-w-0">
           {/* Merchant & Status */}
-          <div className="flex items-center justify-between mb-5">
-            <div>
+          <div className="flex items-center justify-between gap-3 mb-5 min-w-0">
+            <div className="min-w-0 flex-1">
               <p
-              className="text-base font-normal text-[#1C1C28]"
+              className="text-base font-normal text-[#1C1C28] break-words"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}>
               {tx.merchant}
             </p>
               <p className="text-xs text-[#8A8A8A]">{formatDate(tx.date)}</p>
             </div>
             <span
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded text-[10px] font-medium uppercase tracking-wide border ${getStatusColor(tx.status)}`}>
+              className={`inline-flex flex-shrink-0 items-center gap-1 px-2.5 py-1 rounded text-[10px] font-medium uppercase tracking-wide border ${getStatusColor(tx.status)}`}>
 
               {getStatusIcon(tx.status)}
               {tx.status}
@@ -283,9 +283,9 @@ function ReceiptModal({
             </h4>
             <div className="space-y-2">
               {tx.items.map((item, i) => (
-                <div key={i} className="flex items-center justify-between gap-4">
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm text-[#1C1C28]">{item.name}</p>
+                <div key={i} className="flex items-center justify-between gap-4 min-w-0">
+                  <div className="flex-1 min-w-0 overflow-hidden">
+                    <p className="text-sm text-[#1C1C28] break-words">{item.name}</p>
                     {item.quantity > 1 && (
                       <p className="text-xs text-[#8A8A8A]">Qty: {item.quantity}</p>
                     )}
@@ -335,20 +335,20 @@ function ReceiptModal({
           <div className="h-px bg-[#D8CEC1] my-4" />
 
           {/* Payment & Shipping */}
-          <section className="py-4 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
+          <section className="py-4 grid grid-cols-1 sm:grid-cols-2 gap-5 min-w-0">
+            <div className="min-w-0">
               <h4 className="text-sm font-normal normal-case tracking-normal text-[#1C1C28] mb-2 flex items-center gap-3">
-                <CreditCard className="h-3.5 w-3.5 text-[#A89582]" />
+                <CreditCard className="h-3.5 w-3.5 flex-shrink-0 text-[#A89582]" />
                 Payment
               </h4>
-              <p className="text-sm text-[#5A5A5A]">{tx.paymentMethod}</p>
+              <p className="text-sm text-[#5A5A5A] break-words">{tx.paymentMethod}</p>
             </div>
-            <div>
+            <div className="min-w-0">
               <h4 className="text-sm font-normal normal-case tracking-normal text-[#1C1C28] mb-2 flex items-center gap-3">
-                <MapPin className="h-3.5 w-3.5 text-[#A89582]" />
+                <MapPin className="h-3.5 w-3.5 flex-shrink-0 text-[#A89582]" />
                 Shipped to
               </h4>
-              <p className="text-sm text-[#5A5A5A] leading-relaxed">{tx.shippingAddress}</p>
+              <p className="text-sm text-[#5A5A5A] leading-relaxed break-words">{tx.shippingAddress}</p>
             </div>
           </section>
 
@@ -356,9 +356,9 @@ function ReceiptModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="pt-5 flex items-center gap-12">
+        <div className="pt-5 flex flex-wrap items-center gap-4 sm:gap-8 md:gap-12">
           <button
-            className="flex items-center justify-center gap-3 rounded-none px-[32px] py-[8px] bg-[#1A2530] hover:bg-[#2a3540] text-white font-sans font-normal uppercase tracking-[2px] text-[14px] transition-colors"
+            className="flex items-center justify-center gap-3 rounded-none px-6 sm:px-8 py-[8px] bg-[#1A2530] hover:bg-[#2a3540] text-white font-sans font-normal uppercase tracking-[2px] text-[14px] transition-colors whitespace-nowrap"
             style={{
               fontFamily: "'Karla', sans-serif"
             }}>
@@ -368,7 +368,7 @@ function ReceiptModal({
           </button>
           <button
             onClick={onClose}
-            className="text-sm text-[#A89582] hover:text-[#8A8A8A] transition-colors">
+            className="text-sm text-[#A89582] hover:text-[#8A8A8A] transition-colors ml-[10px]">
 
             Close
           </button>
@@ -445,26 +445,25 @@ export function TransactionHistoryTab() {
       </div>
 
       {/* Filters & Search */}
-      <div className="flex flex-col sm:flex-row gap-2 mb-6">
-        <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#A89582]" />
+      <div className="flex flex-row gap-2 mb-6">
+        <div className="relative flex-1 min-w-0">
           <input
             type="text"
             placeholder="Search merchant, item, or order #"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-[40px] py-2.5 pl-10 pr-10 bg-white border border-[#D8CEC1] text-sm text-[#1C1C28] placeholder:text-[#A89582] focus:outline-none focus:border-[#1C1C28] transition-colors rounded-none box-border" />
-          <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-[#8CA9C4]" />
+            className="w-full h-9 md:h-[40px] py-2 md:py-2.5 pl-3 md:pl-4 pr-8 md:pr-10 bg-white border border-[#D8CEC1] text-xs md:text-sm text-[#1C1C28] placeholder:text-[#A89582] focus:outline-none focus:border-[#1C1C28] transition-colors rounded-none box-border" />
+          <Search className="absolute right-2.5 md:right-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 md:h-[18px] md:w-[18px] text-[#8CA9C4]" />
         </div>
-        <div className="relative pl-2 pr-6">
-          <div className="relative w-[160px]">
+        <div className="relative pl-0 flex-shrink-0">
+          <div className="relative w-[100px] sm:w-[120px] md:w-[160px]">
             <button
               type="button"
               onClick={() => setFilterDropdownOpen((o) => !o)}
-              className="flex items-center justify-start gap-3 h-[40px] w-full py-2.5 pl-5 pr-5 bg-white border border-[#D8CEC1] text-sm text-[#1C1C28] hover:border-[#1C1C28] transition-colors rounded-none box-border"
+              className="flex items-center justify-center sm:justify-start gap-1.5 sm:gap-3 h-9 md:h-[40px] w-full py-2 md:py-2.5 pl-0 pr-0 bg-white border border-[#D8CEC1] text-xs md:text-sm text-[#1C1C28] hover:border-[#1C1C28] transition-colors rounded-none box-border"
             >
               <SlidersHorizontal className="h-5 w-5 text-[#8CA9C4] flex-shrink-0" />
-              <span className="capitalize">{filterStatus}</span>
+              <span className="capitalize truncate min-w-0">{filterStatus}</span>
             </button>
             {filterDropdownOpen && (
               <>

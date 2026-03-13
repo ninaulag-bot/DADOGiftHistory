@@ -98,8 +98,8 @@ export function FavoritesTab() {
 
   return (
     <div>
-      {/* Top bar: search only — above header */}
-      <div className="flex items-end gap-4 mb-6 border-b border-[#D8CEC1] pb-5">
+      {/* Top bar: search only */}
+      <div className="flex items-end gap-4 mb-6">
         {/* Search — minimal underline style */}
         <div className="relative flex-1 max-w-xs">
           <Search className="absolute left-0 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-[#8CA9C4]" />
@@ -111,21 +111,6 @@ export function FavoritesTab() {
             className="w-full pl-6 pr-2 py-1.5 bg-transparent border-b border-[#D8CEC1] text-sm text-[#1C1C28] placeholder:text-[#A89582] placeholder:tracking-[0.05em] focus:outline-none focus:border-[#1C1C28] transition-colors" />
 
         </div>
-      </div>
-
-      {/* Header */}
-      <div className="mb-4">
-        <h2
-          style={{
-            fontFamily: "'Cormorant Garamond', serif"
-          }}
-          className="text-lg sm:text-xl font-medium text-[#1C1C28]">
-
-          Saved
-        </h2>
-        <p className="text-sm text-[#8A8A8A] mt-1">
-          Items and wishlists you've saved
-        </p>
       </div>
 
       {/* Tabs + Sort row — match Connections: beige line under full row, A–Z button style */}
@@ -200,7 +185,7 @@ export function FavoritesTab() {
         </p>
 
         {/* Product Grid — same config as One Big Wish cards: image top, brand/item/price on bottom */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-md:gap-7">
           {filtered.map((item) =>
           <div
             key={item.id}

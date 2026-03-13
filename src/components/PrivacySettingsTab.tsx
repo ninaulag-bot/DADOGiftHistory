@@ -149,16 +149,16 @@ export function PrivacySettingsTab() {
 
       <div className="divide-y divide-[#D8CEC1]/60">
         {/* Profile & Visibility - Expandable Section */}
-        <div className="py-6">
+        <div className="py-12">
           <button
             onClick={() => setProfileVisibilityOpen(!profileVisibilityOpen)}
-            className="w-full flex items-center gap-4 sm:gap-6"
+            className="w-full flex justify-start items-start gap-6"
           >
             <div className="flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#E8E4DE] flex items-center justify-center">
               <Eye className="h-12 w-12 sm:h-14 sm:w-14 text-[#8A8A8A]" />
             </div>
             <div className="flex-1 min-w-0 text-left">
-              <h3 className="text-sm font-semibold text-[#1C1C28]">
+              <h3 className="text-sm font-medium text-[#6B8FA8]" style={{ fontFamily: "'Karla', sans-serif" }}>
                 Profile & Visibility
               </h3>
               <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -171,19 +171,19 @@ export function PrivacySettingsTab() {
           </button>
 
           {profileVisibilityOpen && (
-            <div className="mt-6 ml-[3.5rem] sm:ml-[4rem] divide-y divide-[#D8CEC1]/40 overflow-hidden">
-              <div className="py-6 first:pt-4">
-                <div className="flex flex-row items-center gap-2 sm:gap-3">
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+            <div className="mt-8 ml-[3.5rem] sm:ml-[4rem] divide-y divide-[#D8CEC1]/40 overflow-hidden">
+              <div className="pt-8 pb-12 first:pt-6 md:pb-8">
+                <div className="flex flex-col gap-4 sm:gap-5 md:flex-row md:items-center md:gap-3">
+                  <div className="min-w-0 flex-1 space-y-3 md:space-y-2">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Profile Visibility
                     </h4>
-                    <p className="text-sm text-[#8A8A8A] mt-0.5">
+                    <p className="text-sm text-[#8A8A8A]">
                       Choose who can view your profile, including your name,
                       photo, and bio
                     </p>
                   </div>
-                  <div className="w-[180px] min-w-[180px] flex-shrink-0 sm:w-[220px] sm:min-w-[220px]" ref={profileVisibilityMenuRef}>
+                  <div className="w-full min-w-0 md:w-[220px] md:min-w-[220px] flex-shrink-0" ref={profileVisibilityMenuRef}>
                     <div className="relative">
                       <button
                         type="button"
@@ -227,13 +227,13 @@ export function PrivacySettingsTab() {
                 </div>
               </div>
 
-              <div className="py-6">
-                <div className="flex flex-row items-center gap-2 sm:gap-3">
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+              <div className="py-10 md:py-8">
+                <div className="flex flex-col gap-4 sm:gap-5 md:flex-row md:items-center md:gap-3">
+                  <div className="min-w-0 flex-1 space-y-2.5 md:space-y-0.5">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Wishlist Visibility
                     </h4>
-                    <p className="text-sm text-[#8A8A8A] mt-0.5">
+                    <p className="text-sm text-[#8A8A8A] md:mt-0.5">
                       Wishlists are private by default. Visibility is
                       intentional and set per list.
                     </p>
@@ -251,16 +251,16 @@ export function PrivacySettingsTab() {
         </div>
 
         {/* Security */}
-        <div className="py-6">
+        <div className="py-12">
           <button
             onClick={() => setSecurityOpen(!securityOpen)}
-            className="w-full flex items-center gap-4 sm:gap-6"
+            className="w-full flex justify-start items-start gap-6"
           >
             <div className="flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#E8E4DE] flex items-center justify-center">
               <Shield className="h-12 w-12 sm:h-14 sm:w-14 text-[#8A8A8A]" />
             </div>
             <div className="flex-1 min-w-0 text-left">
-              <h3 className="text-sm font-semibold text-[#1C1C28]">
+              <h3 className="text-sm font-medium text-[#6B8FA8]" style={{ fontFamily: "'Karla', sans-serif" }}>
                 Security
               </h3>
               <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -272,12 +272,13 @@ export function PrivacySettingsTab() {
             />
           </button>
           {securityOpen && (
-            <div className="mt-6 ml-[3.5rem] sm:ml-[4rem]">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-                <div className="flex-1 min-w-0">
-                  <h4 className="text-sm font-semibold text-[#1C1C28]">
-                    Search Visibility
-                  </h4>
+            <div className="mt-8 ml-[3.5rem] sm:ml-[4rem]">
+              <div className="pt-8 pb-12 first:pt-6 md:pb-8">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                  <div className="flex-1 min-w-0">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
+                      Search Visibility
+                    </h4>
                   <p className="text-sm text-[#8A8A8A] mt-0.5">
                     Appear in DADO member search results
                   </p>
@@ -290,20 +291,21 @@ export function PrivacySettingsTab() {
                 </div>
               </div>
             </div>
+          </div>
           )}
         </div>
 
         {/* One Big Wish - Expandable Section */}
-        <div className="py-6">
+        <div className="py-12">
           <button
             onClick={() => setOneBigWishOpen(!oneBigWishOpen)}
-            className="w-full flex items-center gap-4 sm:gap-6"
+            className="w-full flex justify-start items-start gap-6"
           >
             <div className="flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#E8E4DE] flex items-center justify-center">
               <Heart className="h-12 w-12 sm:h-14 sm:w-14 text-[#8A8A8A]" />
             </div>
             <div className="flex-1 min-w-0 text-left">
-              <h3 className="text-sm font-semibold text-[#1C1C28]">
+              <h3 className="text-sm font-medium text-[#6B8FA8]" style={{ fontFamily: "'Karla', sans-serif" }}>
                 One Big Wish
               </h3>
               <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -316,14 +318,14 @@ export function PrivacySettingsTab() {
           </button>
 
           {oneBigWishOpen && (
-            <div className="mt-6 ml-[3.5rem] sm:ml-[4rem] min-w-0 overflow-x-hidden divide-y divide-[#D8CEC1]/40">
-              <div className="py-6 first:pt-4">
-                <div className="flex flex-row items-center gap-2 sm:gap-3">
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+            <div className="mt-8 ml-[3.5rem] sm:ml-[4rem] min-w-0 overflow-x-hidden divide-y divide-[#D8CEC1]/40">
+              <div className="flex flex-col py-10 first:pt-8 md:py-8 md:first:pt-6">
+                <div className="flex flex-col justify-start items-start gap-4 sm:flex-row sm:items-center sm:gap-4 md:gap-1">
+                  <div className="min-w-0 flex-1 flex flex-col items-baseline gap-2.5 md:items-stretch md:gap-0.5">
+                    <h4 className="text-sm font-normal text-[#1C1C28] shrink-0" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Wish Visibility
                     </h4>
-                    <p className="text-sm text-[#8A8A8A] mt-0.5">
+                    <p className="text-sm text-[#8A8A8A] mt-0 md:mt-0.5">
                       Control who can see your Big Wish while it&apos;s being
                       funded
                     </p>
@@ -372,10 +374,10 @@ export function PrivacySettingsTab() {
                 </div>
               </div>
 
-              <div className="py-6">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <div className="py-10 md:py-8">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-4 md:gap-3">
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Display Your Name in Contributor Lists
                     </h4>
                     <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -394,10 +396,10 @@ export function PrivacySettingsTab() {
                 </div>
               </div>
 
-              <div className="py-6">
-                <div className="flex flex-row items-center gap-2 sm:gap-3">
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+              <div className="py-10 md:py-8">
+                <div className="flex flex-col justify-start items-start gap-4 sm:flex-row sm:items-center sm:gap-4 md:gap-1">
+                  <div className="min-w-0 flex-1 mt-2.5 flex flex-col gap-2.5">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Contributor List Display
                     </h4>
                     <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -449,16 +451,10 @@ export function PrivacySettingsTab() {
                 </div>
               </div>
 
-              <div className="min-w-0 w-full max-w-full overflow-hidden py-4 pl-3 sm:pl-4 border-l-2 border-[#D8CEC1]/60">
-                <p className="text-sm text-[#5A5A5A] break-words">
-                  Contributors appear per their privacy settings.
-                </p>
-              </div>
-
-              <div className="py-6">
-                <div className="flex flex-row items-center gap-2 sm:gap-3">
+              <div className="py-10 md:py-8">
+                <div className="flex flex-col justify-start items-start gap-4 sm:flex-row sm:items-center sm:gap-4 md:gap-1">
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Funding Progress
                     </h4>
                     <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -509,10 +505,10 @@ export function PrivacySettingsTab() {
                 </div>
               </div>
 
-              <div className="py-6">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <div className="py-10 md:py-8">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-4 md:gap-3">
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Wish Achievement Sharing
                     </h4>
                     <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -534,17 +530,17 @@ export function PrivacySettingsTab() {
         </div>
 
         {/* Blocked Users */}
-        <div className="py-6">
+        <div className="py-12">
           <button
             type="button"
             onClick={() => setBlockedUsersOpen(!blockedUsersOpen)}
-            className="w-full flex flex-col gap-3 sm:flex-row sm:items-center gap-4 sm:gap-6 text-left"
+            className="w-full flex flex-row items-start justify-start gap-6 text-left"
           >
             <div className="flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#E8E4DE] flex items-center justify-center">
               <ShieldOff className="h-12 w-12 sm:h-14 sm:w-14 text-[#8A8A8A]" />
             </div>
             <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-semibold text-[#1C1C28]">
+              <h4 className="text-sm font-medium text-[#6B8FA8]" style={{ fontFamily: "'Karla', sans-serif" }}>
                 Blocked Users
               </h4>
               <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -562,11 +558,17 @@ export function PrivacySettingsTab() {
             </div>
           </button>
           {blockedUsersOpen && (
-            <div className="mt-6 ml-0 sm:ml-[3.5rem] sm:pl-0 min-w-0 overflow-x-hidden divide-y divide-[#D8CEC1]/40">
+            <div className="mt-12 flex min-w-0 overflow-x-hidden">
+              {/* Same as header: icon (w-28 sm:w-32) + gap-6 so AM/ST/JL circles align with B in Blocked Users */}
+              <div className="flex flex-shrink-0 items-center">
+                <div className="w-28 sm:w-32" aria-hidden />
+                <div className="w-6 shrink-0" aria-hidden />
+              </div>
+              <div className="min-w-0 flex-1 divide-y divide-[#D8CEC1]/40">
               {blockedUsers.map((user) => (
                 <div
                   key={user.id}
-                  className="flex items-center gap-6 py-6 first:pt-0"
+                  className="flex items-center gap-6 py-8 first:pt-0"
                 >
                   <div className="h-28 w-28 flex-shrink-0 rounded-full bg-[#E8E4DE] flex items-center justify-center overflow-hidden p-1">
                     <span className="text-sm font-medium text-[#5A5A5A] leading-none">
@@ -579,12 +581,13 @@ export function PrivacySettingsTab() {
                   <button
                     type="button"
                     onClick={() => setUnblockConfirmUser(user)}
-                    className="flex-shrink-0 rounded-none border border-[#D8CEC1] bg-white px-3 py-1.5 text-xs font-medium text-[#1C1C28] hover:bg-[#E8E4DE] focus-visible:outline-none"
+                    className="flex-shrink-0 ml-2 rounded-none border border-[#D8CEC1] bg-white px-3 py-1.5 text-xs font-medium text-[#1C1C28] hover:bg-[#E8E4DE] focus-visible:outline-none"
                   >
                     Unblock
                   </button>
                 </div>
               ))}
+              </div>
             </div>
           )}
         </div>
@@ -636,13 +639,13 @@ export function PrivacySettingsTab() {
         )}
 
         {/* Privacy Policy Link */}
-        <div className="py-6">
+        <div className="py-12">
           <div className="flex items-start gap-3">
             <ExternalLink className="h-5 w-5 text-[#8CA9C4] flex-shrink-0 mt-0.5" />
             <div>
               <a
                 href="#"
-                className="text-sm font-medium text-[#8CA9C4] underline hover:text-[#6B8FA8]"
+                className="text-sm font-medium text-[#6B8FA8] underline hover:text-[#5A7A8F]"
               >
                 Read our Privacy Policy
               </a>

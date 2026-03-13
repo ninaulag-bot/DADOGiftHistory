@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, X, Pencil, Check } from 'lucide-react';
+import { Plus, X, Pencil, Check, Trash2 } from 'lucide-react';
 import { Input } from './ui/Input';
 import { Label } from './ui/Label';
-import { Select } from './ui/Select';
+import { CustomDropdown } from './ui/CustomDropdown';
 import { Button } from './ui/Button';
 export interface AddressData {
   id: string;
@@ -72,23 +72,23 @@ function Modal({
         className="absolute inset-0 bg-black/30 backdrop-blur-sm"
         onClick={onClose} />
 
-      <div className="relative bg-[#FAF8F5] rounded-none shadow-xl border border-[#D8CEC1] w-[calc(100vw-2rem)] max-w-3xl mx-4 sm:mx-6 p-4 sm:p-6">
-        <div className="flex items-center justify-between mb-5">
+      <div className="relative bg-[#FAF8F5] rounded-none shadow-xl border border-[#D8CEC1] w-[calc(100vw-2rem)] max-w-3xl mx-4 sm:mx-6 p-5 sm:p-6 min-w-0 overflow-hidden">
+        <div className="flex items-center justify-between gap-3 mb-5 min-w-0">
           <h3
             style={{
               fontFamily: "'Cormorant Garamond', serif"
             }}
-            className="text-2xl font-normal text-[#2C363F]">
+            className="text-xl sm:text-2xl font-normal text-[#2C363F] truncate min-w-0">
             {title}
           </h3>
           <button
             onClick={onClose}
-            className="text-[#2C363F] hover:opacity-80 transition-opacity"
+            className="text-[#2C363F] hover:opacity-80 transition-opacity flex-shrink-0"
             aria-label="Close">
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="max-h-[70vh] overflow-y-auto">{children}</div>
+        <div className="max-h-[70vh] overflow-y-auto overflow-x-hidden px-4 py-3 sm:px-5 sm:py-4 md:px-0 md:py-0 min-w-0">{children}</div>
       </div>
     </div>);
 
@@ -107,12 +107,12 @@ function AddressForm({
 
 
 
-}: {address: AddressData;onChange: (field: keyof AddressData, value: string) => void;onSave: () => void;onCancel: () => void;onDelete?: () => void;saveLabel: string;}) {
+}: {address: AddressData;onChange: (field: keyof AddressData, value: string) => void;onSave: () => void;onCancel?: () => void;onDelete?: () => void;saveLabel: string;}) {
   const isUS = address.country === 'United States';
   const profileInputClass = 'rounded-none h-[48px] py-3 border-[0.5px]';
   return (
-    <div>
-      <div className="grid grid-cols-1 gap-5">
+    <div className="min-w-0 overflow-x-hidden">
+      <div className="grid grid-cols-1 gap-5 min-w-0">
         {/* Full Name */}
         <div>
           <Label required className="text-[#A89582]">Full Name</Label>
@@ -136,21 +136,13 @@ function AddressForm({
         {/* Country */}
         <div>
           <Label required className="text-[#A89582]">Country</Label>
-          <Select
+          <CustomDropdown
             value={address.country}
-            onChange={(e) => onChange('country', e.target.value)}
-            className={profileInputClass}
-            iconSize="xl"
-            iconColor="text-[#8CA9C4]">
-            <option value="" disabled>
-              Select a country
-            </option>
-            {COUNTRIES.map((c) =>
-            <option key={c} value={c}>
-                {c}
-              </option>
-            )}
-          </Select>
+            onChange={(v) => onChange('country', v)}
+            options={COUNTRIES.map((c) => ({ value: c, label: c }))}
+            placeholder="Select a country"
+            matchFieldSize
+          />
         </div>
 
         {isUS ?
@@ -279,24 +271,19 @@ function AddressForm({
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <Button onClick={onSave}>
-            {saveLabel}
-          </Button>
+      <div className="mt-6 flex flex-wrap items-center gap-4 sm:gap-6 px-4 sm:px-5 md:px-4">
+        <Button onClick={onSave} className="shrink-0 text-xs md:text-[14px] whitespace-nowrap">
+          {saveLabel}
+        </Button>
+        {onDelete && (
           <button
-            onClick={onCancel}
-            className="ml-12 font-sans font-normal uppercase tracking-[2px] text-[14px] text-[#A0A0A0] hover:text-[#2C363F] transition-colors">
-            Cancel
+            onClick={onDelete}
+            className="shrink-0 p-2 text-red-500 hover:text-red-600 hover:bg-red-50 transition-colors rounded-none md:flex md:items-center md:gap-2 md:py-2 md:px-0 md:bg-transparent md:hover:bg-transparent md:text-red-400 md:hover:text-red-600"
+            aria-label="Delete address">
+            <Trash2 className="h-5 w-5 md:h-4 md:w-4" />
+            <span className="hidden md:inline text-xs font-medium uppercase tracking-[0.1em]">Delete Address</span>
           </button>
-        </div>
-        {onDelete &&
-        <button
-          onClick={onDelete}
-          className="text-xs font-medium text-red-400 hover:text-red-600 transition-colors uppercase tracking-[0.1em]">
-          Delete Address
-        </button>
-        }
+        )}
       </div>
     </div>);
 

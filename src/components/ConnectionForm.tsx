@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { X, ChevronDown, ChevronUp } from 'lucide-react';
+import { X, ChevronDown, ChevronUp, Trash2 } from 'lucide-react';
 import { Input } from './ui/Input';
 import { Select } from './ui/Select';
 import { Button } from './ui/Button';
@@ -1114,17 +1114,17 @@ export function ConnectionForm({
         className="absolute inset-0 bg-[#1C1C28]/40 backdrop-blur-sm"
         onClick={onCancel} />
 
-      <div className="relative bg-[#FAF8F5] border border-[#D8CEC1] rounded-none shadow-2xl w-[calc(100vw-2rem)] max-w-3xl mx-4 sm:mx-6 max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="relative bg-[#FAF8F5] border border-[#D8CEC1] rounded-none shadow-2xl w-[calc(100vw-2rem)] max-w-3xl mx-4 sm:mx-6 max-h-[90vh] flex flex-col overflow-hidden max-md:p-5 max-md:sm:p-6">
         {/* Close */}
         <button
           onClick={onCancel}
-          className="absolute top-4 right-4 sm:top-6 sm:right-6 text-[#8A8A8A] hover:text-black transition-colors z-10">
+          className="absolute top-4 right-4 sm:top-6 sm:right-6 text-[#8A8A8A] hover:text-black transition-colors z-10 max-md:min-h-[44px] max-md:min-w-[44px] max-md:flex max-md:items-center max-md:justify-center">
 
           <X className="h-5 w-5" />
         </button>
 
         {/* Header */}
-        <div className="px-4 sm:px-6 pt-4 sm:pt-6 pb-4 sm:pb-6 border-b border-[#D8CEC1] flex-shrink-0">
+        <div className="px-4 sm:px-6 pt-4 sm:pt-6 pb-4 sm:pb-6 border-b border-[#D8CEC1] flex-shrink-0 max-md:border-b-0">
           <h2
             style={{
               fontFamily: "'Cormorant Garamond', serif"
@@ -1138,8 +1138,8 @@ export function ConnectionForm({
           </p>
         </div>
 
-        {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-6">
+        {/* Scrollable Content — same horizontal padding as header so content aligns with header text */}
+        <div className="flex-1 overflow-y-auto max-h-[70vh] px-4 sm:px-6 py-4 sm:py-6 max-md:py-4 max-md:sm:py-5 max-md:text-left">
           {/* ===== PERSONAL INFORMATION ===== */}
           <SectionHeader
             isOpen={personalOpen}
@@ -2368,14 +2368,16 @@ export function ConnectionForm({
         </div>
 
         {/* Footer */}
-        <div className="px-4 sm:px-6 py-4 sm:py-6 border-t border-[#D8CEC1] flex-shrink-0 flex items-center justify-between gap-4 flex-wrap">
-          <div>
+        <div className="px-4 sm:px-6 py-4 sm:py-6 border-t border-[#D8CEC1] flex-shrink-0 flex items-center justify-between gap-4 sm:gap-6 flex-wrap">
+          <div className="flex items-center gap-4 sm:gap-6">
             {mode === 'edit' && onDelete && (
               <button
                 type="button"
                 onClick={onDelete}
-                className="font-sans font-normal uppercase tracking-[0.2em] text-[12px] text-red-600 hover:text-red-700 transition-colors bg-transparent border-0 p-0 cursor-pointer">
-                Delete Connection
+                className="shrink-0 p-2 text-red-500 hover:text-red-600 hover:bg-red-50 transition-colors rounded-none md:flex md:items-center md:gap-2 md:py-2 md:px-0 md:bg-transparent md:hover:bg-transparent md:text-red-600 md:hover:text-red-700 md:font-sans md:uppercase md:tracking-[0.2em] md:text-[12px]"
+                aria-label="Delete connection">
+                <Trash2 className="h-5 w-5 md:h-4 md:w-4" />
+                <span className="hidden md:inline">Delete Connection</span>
               </button>
             )}
           </div>

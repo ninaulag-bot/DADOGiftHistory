@@ -100,13 +100,13 @@ export function PreferencesTab() {
         <div className="py-6 first:pt-0">
           <button
             onClick={() => setGiftingOpen(!giftingOpen)}
-            className="w-full flex items-center gap-4 sm:gap-6"
+            className="w-full flex items-start justify-start gap-6 pl-0"
           >
             <div className="flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#E8E4DE] flex items-center justify-center">
               <Gift className="h-12 w-12 sm:h-14 sm:w-14 text-[#8A8A8A]" />
             </div>
             <div className="flex-1 min-w-0 text-left">
-              <h3 className="text-sm font-semibold text-[#1C1C28]">
+              <h3 className="text-sm font-semibold text-[#6B8FA8]" style={{ fontFamily: "'Karla', sans-serif" }}>
                 Gifting & Occasions
               </h3>
               <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -124,7 +124,7 @@ export function PreferencesTab() {
               <div className="py-6 first:pt-4">
                 <div className="flex flex-row items-center gap-2 sm:gap-3">
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Gift Reminders
                     </h4>
                     <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -164,7 +164,7 @@ export function PreferencesTab() {
               <div className="py-6">
                 <div className="flex flex-row items-center gap-2 sm:gap-3">
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Order & Delivery Updates
                     </h4>
                     <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -183,7 +183,7 @@ export function PreferencesTab() {
               <div className="py-6">
                 <div className="flex flex-row items-center gap-2 sm:gap-3">
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Recipient Notifications
                     </h4>
                     <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -209,13 +209,13 @@ export function PreferencesTab() {
         <div className="py-6">
           <button
             onClick={() => setOneBigWishOpen(!oneBigWishOpen)}
-            className="w-full flex items-center gap-4 sm:gap-6"
+            className="w-full flex items-start justify-start gap-6 pl-0"
           >
             <div className="flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#E8E4DE] flex items-center justify-center">
               <Heart className="h-12 w-12 sm:h-14 sm:w-14 text-[#8A8A8A]" />
             </div>
             <div className="flex-1 min-w-0 text-left">
-              <h3 className="text-sm font-semibold text-[#1C1C28]">
+              <h3 className="text-sm font-semibold text-[#6B8FA8]" style={{ fontFamily: "'Karla', sans-serif" }}>
                 One Big Wish
               </h3>
               <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -233,7 +233,7 @@ export function PreferencesTab() {
               <div className="py-6 first:pt-4">
                 <div className="flex flex-row items-center gap-2 sm:gap-3">
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       New Contributions
                     </h4>
                     <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -252,7 +252,7 @@ export function PreferencesTab() {
               <div className="py-6">
                 <div className="flex flex-row items-center gap-2 sm:gap-3">
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Progress Milestones
                     </h4>
                     <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -287,7 +287,7 @@ export function PreferencesTab() {
               <div className="py-6">
                 <div className="flex flex-row items-center gap-2 sm:gap-3">
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Wish Fulfilled
                     </h4>
                     <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -306,7 +306,7 @@ export function PreferencesTab() {
               <div className="py-6">
                 <div className="flex flex-row items-center gap-2 sm:gap-3">
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Contributor Thank You Reminders
                     </h4>
                     <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -330,13 +330,13 @@ export function PreferencesTab() {
         <div className="py-6">
           <button
             onClick={() => setWishlistsOpen(!wishlistsOpen)}
-            className="w-full flex items-center gap-4 sm:gap-6"
+            className="w-full flex items-start justify-start gap-6 pl-0"
           >
             <div className="flex-shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#E8E4DE] flex items-center justify-center">
               <Users className="h-12 w-12 sm:h-14 sm:w-14 text-[#8A8A8A]" />
             </div>
             <div className="flex-1 min-w-0 text-left">
-              <h3 className="text-sm font-semibold text-[#1C1C28]">
+              <h3 className="text-sm font-semibold text-[#6B8FA8]" style={{ fontFamily: "'Karla', sans-serif" }}>
                 Wishlists & Following
               </h3>
               <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -355,7 +355,7 @@ export function PreferencesTab() {
               <div className="py-6 first:pt-4">
                 <div className="flex flex-row items-center gap-2 sm:gap-3">
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Wishlist Updates
                     </h4>
                     <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -376,7 +376,7 @@ export function PreferencesTab() {
               <div className="py-6">
                 <div className="flex flex-row items-center gap-2 sm:gap-3">
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-semibold text-[#1C1C28]">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
                       Connection Milestones
                     </h4>
                     <p className="text-sm text-[#8A8A8A] mt-0.5">
@@ -399,13 +399,10 @@ export function PreferencesTab() {
               <div className="py-6">
                 <div className="flex flex-row items-center gap-2 sm:gap-3">
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <h4 className="text-sm font-semibold text-[#1C1C28]">
-                        New Wishlist Creations
-                      </h4>
-                      <ChevronDown className="h-5 w-5 flex-shrink-0 text-[#8CA9C4]" strokeWidth={2.5} />
-                    </div>
-                    <p className="text-sm text-[#8A8A8A] mt-0.5">
+                    <h4 className="text-sm font-normal text-[#1C1C28]" style={{ fontFamily: "'Karla', sans-serif" }}>
+                      New Wishlist Creations
+                    </h4>
+                    <p className="flex flex-col text-sm text-[#8A8A8A] mt-0.5">
                       See when people in your network create new wishlists or
                       update their One Big Wish
                     </p>

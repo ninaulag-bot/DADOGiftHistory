@@ -16,8 +16,9 @@ import {
   GraduationCap,
   Trophy,
   CalendarDays,
-  List } from
-'lucide-react';
+  List,
+  Trash2,
+} from 'lucide-react';
 import { Button } from './ui/Button';
 import { CustomDropdown } from './ui/CustomDropdown';
 import { Input } from './ui/Input';
@@ -1187,10 +1188,10 @@ export function CalendarTab() {
             className="bg-[#FAF8F5] rounded-none shadow-xl w-[calc(100vw-2rem)] max-w-4xl max-h-[90vh] flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between p-4 sm:p-5 flex-shrink-0">
+            <div className="flex items-center justify-between p-6 sm:p-6 md:p-5 flex-shrink-0">
               <h3
                 style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                className="text-2xl sm:text-3xl text-[#1C1C28]"
+                className="text-2xl sm:text-3xl text-[#1C1C28] py-1 md:py-0"
               >
                 {MONTH_NAMES[monthModalMonth]} {monthModalYear}
               </h3>
@@ -1405,7 +1406,7 @@ export function CalendarTab() {
       {showAddModal &&
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-sm p-4">
           <div className="bg-[#FAF8F5] rounded-none shadow-xl w-[calc(100vw-2rem)] max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between p-4 sm:p-6 flex-shrink-0">
+            <div className="flex items-center justify-between p-4 sm:p-6 flex-shrink-0 m-1">
               <h3
               style={{
                 fontFamily: "'Cormorant Garamond', serif"
@@ -1421,7 +1422,7 @@ export function CalendarTab() {
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <div className="p-4 sm:p-6 overflow-y-auto flex-1">
+            <div className="p-4 sm:p-6 overflow-y-auto flex-1 max-md:px-5 max-md:py-5 max-md:pt-7">
               <div className="grid grid-cols-1 gap-y-6">
                 <div>
                   <Label className="text-[#A89582]">Event Title</Label>
@@ -1441,18 +1442,21 @@ export function CalendarTab() {
                       onChange={setNewEventMonth}
                       placeholder="Month"
                       options={MONTH_NAMES.map((m, i) => ({ value: String(i), label: m }))}
+                      matchFieldSize
                     />
                     <CustomDropdown
                       value={newEventDay}
                       onChange={setNewEventDay}
                       placeholder="Day"
                       options={Array.from({ length: 31 }, (_, i) => i + 1).map((d) => ({ value: String(d), label: String(d) }))}
+                      matchFieldSize
                     />
                     <CustomDropdown
                       value={newEventYear}
                       onChange={setNewEventYear}
                       placeholder="Year"
                       options={Array.from({ length: 10 }, (_, i) => 2026 + i).map((y) => ({ value: String(y), label: String(y) }))}
+                      matchFieldSize
                     />
                   </div>
                 </div>
@@ -1473,6 +1477,7 @@ export function CalendarTab() {
                       { value: 'holiday', label: 'Holiday' },
                       { value: 'reminder', label: 'Other Reminder' },
                     ]}
+                    matchFieldSize
                   />
                 </div>
 
@@ -1542,22 +1547,22 @@ export function CalendarTab() {
                 </div>
               </div>
 
-              <div className="pt-6 flex gap-3">
+              <div className="pt-6 flex items-center gap-4 sm:gap-6">
                 <Button
-                className="flex-1"
-                onClick={editingEventId ? handleSaveEdit : handleAddEvent}>
-
+                  className="flex-1 min-w-0"
+                  onClick={editingEventId ? handleSaveEdit : handleAddEvent}>
                   {editingEventId ? 'Save Changes' : 'Save Date'}
                 </Button>
-                {editingEventId &&
-              <Button
-                variant="ghost"
-                className="text-red-500 hover:text-red-600 hover:bg-red-50"
-                onClick={() => handleDeleteEvent(editingEventId)}>
-
-                    Delete
-                  </Button>
-              }
+                {editingEventId && (
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteEvent(editingEventId)}
+                    className="shrink-0 p-2 text-red-500 hover:text-red-600 hover:bg-red-50 transition-colors rounded-none md:flex md:items-center md:gap-2 md:py-2 md:px-0 md:bg-transparent md:hover:bg-red-50 md:text-red-500 md:hover:text-red-600"
+                    aria-label="Delete event">
+                    <Trash2 className="h-5 w-5 md:h-4 md:w-4" />
+                    <span className="hidden md:inline text-sm font-medium">Delete</span>
+                  </button>
+                )}
               </div>
             </div>
           </div>

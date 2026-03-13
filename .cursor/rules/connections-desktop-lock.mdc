@@ -1,0 +1,25 @@
+---
+description: Lock desktop Connections section; mobile/tablet-only prompts must not touch desktop
+alwaysApply: true
+---
+
+# Connections Section: Desktop Lock
+
+## Desktop is locked
+
+- The **desktop** version of the **Connections** section (ConnectionsTab, ProfilePage layout for Connections) is **done and locked**.
+- **Do not change** desktop behavior, desktop layout, or desktop-only code for the Connections section **unless the user explicitly says it is okay** (e.g. "change desktop too", "update desktop as well", "desktop is fine to change").
+
+## Mobile / tablet–only prompts
+
+- If the user says **"mobile"**, **"tablet"**, or **"mobile and tablet"** (or similar) **before** a request, treat it as **mobile/tablet only**.
+- In that case:
+  - **Only** change code that affects mobile or tablet (e.g. elements with `md:hidden`, `max-md:`, `sm:`, etc.).
+  - **Do not** change desktop-only code (e.g. `hidden md:flex`, `md:block`, desktop layout in ProfilePage).
+  - **Do not** change shared logic or components in a way that changes desktop behavior (e.g. do not change conditions that control desktop visibility).
+- When in doubt, leave desktop Connections behavior and layout unchanged.
+
+## Scope
+
+- Applies to: `ConnectionsTab.tsx`, `ProfilePage.tsx` (Connections-related blocks), and any shared components used only or mainly by the Connections section (e.g. CustomDropdown when used there).
+- Desktop = `md` and up (min-width: 768px) unless the codebase uses a different breakpoint.

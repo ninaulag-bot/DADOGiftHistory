@@ -17,6 +17,7 @@ import {
 'lucide-react';
 import { Select } from './ui/Select';
 import { Button } from './ui/Button';
+import { CustomDropdown } from './ui/CustomDropdown';
 import { ConnectionForm, ConnectionFormData } from './ConnectionForm';
 import { DeleteConfirmModal } from './DeleteConfirmModal';
 const AVATAR_COLORS = ['#8CA9C4', '#A89582', '#212936'];
@@ -647,10 +648,10 @@ export function ConnectionsTab() {
     return Math.max(0, Math.ceil(15 - daysSinceDelete));
   };
   return (
-    <div>
+    <div className="px-5 py-4 sm:px-6 sm:py-5 md:px-0 md:py-0">
       <div className="relative min-h-[500px]">
         {/* Top bar: search + actions — above the header */}
-        <div className="flex flex-col sm:flex-row sm:items-end gap-3 sm:gap-4 mb-10 border-b border-[#D8CEC1] pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-end gap-6 sm:gap-10 mb-20 sm:mb-24 md:mb-10 border-b border-[#D8CEC1] pb-5 sm:pb-6">
           {/* Search — minimal underline style */}
           <div className="relative flex-1 w-full sm:max-w-xs min-w-0">
             <Search className="absolute left-0 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-[#8CA9C4]" />
@@ -667,7 +668,7 @@ export function ConnectionsTab() {
           {/* Action buttons */}
           <div className="flex gap-4 flex-shrink-0">
             <button
-              className="min-h-[44px] flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 border border-[#D8CEC1] text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] text-[#A89582] hover:border-[#A89582] hover:text-[#5A5A5A] transition-colors bg-transparent"
+              className="min-h-[40px] flex items-center justify-center gap-1.5 px-3 py-1.5 sm:py-2 border border-[#D8CEC1] text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] text-[#A89582] hover:border-[#A89582] hover:text-[#5A5A5A] transition-colors bg-transparent"
               style={{
                 fontFamily: "'Karla', sans-serif"
               }}>
@@ -677,7 +678,7 @@ export function ConnectionsTab() {
             </button>
 
             <button
-              className="min-h-[44px] flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 border border-[#D8CEC1] text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] text-[#5A5A5A] hover:border-[#1C1C28] hover:text-[#1C1C28] transition-colors bg-transparent"
+              className="min-h-[40px] flex items-center justify-center gap-1.5 px-3 py-1.5 sm:py-2 border border-[#D8CEC1] text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.15em] text-[#5A5A5A] hover:border-[#1C1C28] hover:text-[#1C1C28] transition-colors bg-transparent"
               style={{
                 fontFamily: "'Karla', sans-serif"
               }}
@@ -690,7 +691,7 @@ export function ConnectionsTab() {
         </div>
 
         {/* Title */}
-        <div className="mb-6">
+        <div className="mb-8 sm:mb-6">
           <h2
             style={{
               fontFamily: "'Cormorant Garamond', serif"
@@ -705,8 +706,24 @@ export function ConnectionsTab() {
         </div>
 
         {/* Tabs + Sort */}
-        <div className="flex items-center justify-between gap-4 mb-6 flex-wrap border-b border-[#D8CEC1] pb-0">
-          <div className="flex gap-5 sm:gap-10 overflow-x-auto scrollbar-hide pt-4 flex-1 min-w-0">
+        <div className="flex flex-row items-center justify-between gap-4 mb-8 flex-wrap md:border-b md:border-[#D8CEC1] pb-4 md:pb-0">
+          {/* Mobile/tablet: filter dropdown */}
+          <div className="flex-1 min-w-0 max-w-[200px] md:hidden">
+            <CustomDropdown
+              value={filterType}
+              onChange={(v) => setFilterType(v as 'all' | 'friend' | 'family' | 'colleague')}
+              options={[
+                { value: 'all', label: 'All Connections' },
+                { value: 'friend', label: 'Friends' },
+                { value: 'family', label: 'Family' },
+                { value: 'colleague', label: 'Work' },
+              ]}
+              placeholder="Filter"
+              className="[&>button]:!px-5 [&>button]:!py-2.5 sm:[&>button]:!px-6 sm:[&>button]:!py-4 [&>button]:!h-auto [&>button]:!min-h-[44px] sm:[&>button]:!min-h-[48px] max-md:[&>button_svg]:!h-6 max-md:[&>button_svg]:!w-6 [&_.dropdown-panel_button]:!px-5 [&_.dropdown-panel_button]:!py-2.5 sm:[&_.dropdown-panel_button]:!px-6 sm:[&_.dropdown-panel_button]:!py-4 [&_.dropdown-panel_button]:!h-auto [&_.dropdown-panel_button]:!min-h-[44px] sm:[&_.dropdown-panel_button]:!min-h-[48px]"
+            />
+          </div>
+          {/* Desktop: tab buttons */}
+          <div className="hidden md:flex gap-5 sm:gap-10 overflow-x-auto scrollbar-hide pt-4 flex-1 min-w-0">
             {(['all', 'friend', 'family', 'colleague'] as const).map((f) =>
             <button
               key={f}
@@ -722,7 +739,7 @@ export function ConnectionsTab() {
           <div className="relative" ref={sortRef}>
             <button
               onClick={() => setSortOpen(!sortOpen)}
-              className="flex items-center gap-1.5 px-3 py-1.5 border border-[#D8CEC1] text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5A5A5A] hover:border-[#1C1C28] hover:text-[#1C1C28] transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 border border-[#D8CEC1] text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5A5A5A] hover:border-[#1C1C28] hover:text-[#1C1C28] transition-colors max-md:min-h-[44px] max-md:min-[640px]:min-h-[48px]"
               style={{
                 fontFamily: "'Karla', sans-serif"
               }}>
@@ -753,7 +770,7 @@ export function ConnectionsTab() {
         </div>
 
         {/* Connection Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 max-md:gap-7">
           {connections.map((conn, index) =>
           <div
             key={conn.id}
@@ -761,7 +778,7 @@ export function ConnectionsTab() {
             onClick={() => setExpandedConnectionId(conn.id)}>
 
               {/* Card top: white section */}
-              <div className="p-4 sm:p-6 flex-1">
+              <div className="p-4 sm:p-6 flex-1 max-md:p-6 max-md:sm:p-7">
                 {/* Avatar + Name */}
                 <div className="flex items-start gap-4 sm:gap-5 mb-4 sm:mb-6">
                   <div
@@ -852,7 +869,7 @@ export function ConnectionsTab() {
               </div>
 
               {/* Gifting Intelligence footer */}
-              <div className="bg-[#F5F2EE] px-6 py-6 border-t border-[#D8CEC1]">
+              <div className="bg-[#F5F2EE] px-6 py-6 border-t border-[#D8CEC1] max-md:px-6 max-md:py-7">
                 <div className="flex items-center gap-1.5 mb-3">
                   <Sparkles className="h-3 w-3 text-[#8CA9C4]" />
                   <span className="text-[9px] uppercase tracking-[0.18em] font-semibold text-[#A89582]">
@@ -984,7 +1001,7 @@ export function ConnectionsTab() {
               onClick={() => setExpandedConnectionId(null)} />
 
               <div
-              className="relative bg-[#FAF8F5] border border-[#D8CEC1] rounded-none shadow-2xl w-[calc(100vw-2rem)] max-w-3xl mx-4 sm:mx-6 max-h-[90vh] flex flex-col"
+              className="relative bg-[#FAF8F5] border border-[#D8CEC1] rounded-none shadow-2xl w-[calc(100vw-2rem)] max-w-3xl mx-4 sm:mx-6 max-h-[90vh] flex flex-col max-md:p-5 max-md:sm:p-6"
               onClick={(e) => e.stopPropagation()}>
 
                 {/* Close */}
@@ -996,7 +1013,7 @@ export function ConnectionsTab() {
                 </button>
 
                 {/* Header — match ConnectionForm */}
-                <div className="px-4 sm:px-6 pt-4 sm:pt-6 pb-4 sm:pb-6 border-b border-[#D8CEC1] flex-shrink-0">
+                <div className="px-4 sm:px-6 pt-4 sm:pt-6 pb-4 sm:pb-6 border-b border-[#D8CEC1] flex-shrink-0 max-md:border-b-0">
                   <h2
                     style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     className="text-2xl font-normal text-[#2C363F]">
@@ -1007,8 +1024,8 @@ export function ConnectionsTab() {
                   </p>
                 </div>
 
-                {/* Scrollable Content — match ConnectionForm */}
-                <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-6">
+                {/* Scrollable Content — same horizontal padding as header so content aligns with header text */}
+                <div className="flex-1 overflow-y-auto max-h-[70vh] px-4 sm:px-6 py-4 sm:py-6 max-md:py-4 max-md:sm:py-5 max-md:text-left">
                   {/* Gifting Intelligence — at top, no title */}
                   <div className="mb-8">
                     <div className="bg-[#F5F2EE] border border-[#D8CEC1] rounded-none px-8 py-6 sm:px-12 sm:py-7">

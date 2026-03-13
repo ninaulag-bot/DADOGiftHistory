@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Search,
   MapPinIcon,
@@ -11,6 +11,7 @@ import {
   ClockIcon,
   AlertCircleIcon,
   ShieldCheck,
+  ChevronLeftIcon,
 } from 'lucide-react';
 import { Navbar } from './Navbar';
 import { Sidebar, SidebarItem } from './Sidebar';
@@ -122,19 +123,81 @@ export function ProfilePage() {
   const handleSidebarClick = (item: SidebarItem) => {
     setActiveSidebarItem(item);
   };
+
+  const profileInitials = profileData.fullName
+    .split(' ')
+    .map((n) => n[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase() || 'AJ';
+
+  const handleMobileEditProfile = () => {
+    setActiveSidebarItem('Me');
+    setActiveProfileTab('profile');
+    setIsEditingProfile(true);
+  };
+
+  const [mobileCountryFlag, setMobileCountryFlag] = useState('🇺🇸');
+  const [mobileLanguageLabel, setMobileLanguageLabel] = useState('EN');
+  const [mobileAccountSection, setMobileAccountSection] = useState<ProfileTab | null>(null);
+  const [mobileGiftingSection, setMobileGiftingSection] = useState<'One big wish' | 'Group gifting' | null>(null);
+  const [mobileConnectionsPageOpen, setMobileConnectionsPageOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches);
+  useEffect(() => {
+    const m = window.matchMedia('(min-width: 768px)');
+    const handler = () => setIsDesktop(m.matches);
+    handler();
+    m.addEventListener('change', handler);
+    return () => m.removeEventListener('change', handler);
+  }, []);
+  useEffect(() => {
+    if (isDesktop) {
+      setMobileConnectionsPageOpen(false);
+      setMobileSavedPageOpen(false);
+      setMobileEventsPageOpen(false);
+    }
+  }, [isDesktop]);
+  const [mobileSavedPageOpen, setMobileSavedPageOpen] = useState(false);
+  const [mobileEventsPageOpen, setMobileEventsPageOpen] = useState(false);
+  const [mobileSettingsSection, setMobileSettingsSection] = useState<'Privacy & Data' | 'Preferences' | null>(null);
+
   return (
-    <div className="min-h-screen md:h-screen bg-[#FAF8F5] flex flex-col md:overflow-hidden">
+    <div className="min-h-screen md:h-screen bg-[#FAF8F5] flex flex-col md:overflow-hidden min-w-0 overflow-x-hidden">
       <Navbar />
 
       {/* Body: sidebar + content */}
-      <div className="flex flex-col md:flex-row flex-1 md:overflow-hidden">
-        {/* Mobile nav strip — inline, not absolute */}
-        <div className="md:hidden border-b border-[#D8CEC1] bg-[#FAF8F5] sticky top-0 z-20">
-          <Sidebar
-            activeItem={activeSidebarItem}
-            onItemClick={handleSidebarClick} />
-
-        </div>
+      <div className="flex flex-col md:flex-row flex-1 md:overflow-hidden min-w-0 overflow-x-hidden">
+        {/* Mobile/tablet: sidebar menu (hidden when an account, gifting, connections, saved, events, or settings section is open as its own page) */}
+        {!mobileAccountSection &&
+          !mobileGiftingSection &&
+          !mobileConnectionsPageOpen &&
+          !mobileSavedPageOpen &&
+          !mobileEventsPageOpen &&
+          !mobileSettingsSection && (
+          <div className="md:hidden border-b border-[#D8CEC1] bg-[#FAF8F5] sticky top-0 z-20">
+            <Sidebar
+              activeItem={activeSidebarItem}
+              onItemClick={handleSidebarClick}
+              activeProfileTab={activeProfileTab}
+              onProfileTabClick={setActiveProfileTab}
+              profileTabs={profileTabs}
+              displayName={profileData.fullName}
+              displayInitials={profileInitials}
+              countryFlag={mobileCountryFlag}
+              languageLabel={mobileLanguageLabel}
+              onEditProfileClick={handleMobileEditProfile}
+              onDisplayNameChange={(name) => setProfileData((prev) => ({ ...prev, fullName: name }))}
+              onCountryChange={(flag) => setMobileCountryFlag(flag)}
+              onLanguageChange={(code) => setMobileLanguageLabel(code)}
+              onProfileSectionClick={(tab) => setMobileAccountSection(tab)}
+              onGiftingSectionClick={(item) => setMobileGiftingSection(item)}
+              onConnectionsSectionClick={() => setMobileConnectionsPageOpen(true)}
+              onSavedSectionClick={() => setMobileSavedPageOpen(true)}
+              onEventsSectionClick={() => setMobileEventsPageOpen(true)}
+              onSettingsSectionClick={(item) => setMobileSettingsSection(item)}
+            />
+          </div>
+        )}
 
         {/* Desktop sidebar: scrollable, flush to navbar */}
         <div className="hidden md:flex flex-col flex-shrink-0 overflow-y-auto border-r border-[#D8CEC1]">
@@ -144,17 +207,76 @@ export function ProfilePage() {
 
         </div>
 
-        {/* Main content: scrollable */}
+        {/* Main content: scrollable — hidden on mobile/tablet when menu is showing (no section open) so only accordion is visible */}
         <main
           className={
-            activeSidebarItem === 'Dado Intelligence'
+            (!mobileAccountSection &&
+              !mobileGiftingSection &&
+              !mobileConnectionsPageOpen &&
+              !mobileSavedPageOpen &&
+              !mobileEventsPageOpen &&
+              !mobileSettingsSection
+              ? 'hidden md:flex '
+              : '') +
+            (activeSidebarItem === 'Dado Intelligence'
               ? 'flex-1 md:overflow-y-auto min-w-0 overflow-x-hidden p-0'
-              : 'flex-1 md:overflow-y-auto bg-white px-4 py-6 sm:px-6 sm:py-8 lg:px-11 lg:py-[45px] min-w-0 overflow-x-hidden'
+              : 'flex-1 md:overflow-y-auto bg-white px-4 py-2 sm:px-5 sm:py-3 md:px-6 md:py-8 lg:px-11 lg:py-[45px] min-w-0 overflow-x-hidden') +
+            ((mobileAccountSection ||
+              mobileGiftingSection ||
+              mobileConnectionsPageOpen ||
+              mobileSavedPageOpen ||
+              mobileEventsPageOpen ||
+              mobileSettingsSection)
+              ? ' !pt-0 md:pt-8'
+              : '')
           }
         >
+          {/* Mobile/tablet: back button when showing an account, gifting, connections, saved, events, or settings section as its own page */}
+          {(mobileAccountSection ||
+            mobileGiftingSection ||
+            mobileConnectionsPageOpen ||
+            mobileSavedPageOpen ||
+            mobileEventsPageOpen ||
+            mobileSettingsSection) && (
+            <div className="md:hidden flex items-center gap-3 sm:gap-[30px] px-4 sm:px-5 py-[20px] -mx-4 sm:-mx-5 border-b border-[#D8CEC1] bg-[#FAF8F5] mb-6 min-w-0 box-border">
+              <button
+                type="button"
+                onClick={() => {
+                  if (mobileAccountSection) setMobileAccountSection(null);
+                  if (mobileGiftingSection) setMobileGiftingSection(null);
+                  if (mobileConnectionsPageOpen) setMobileConnectionsPageOpen(false);
+                  if (mobileSavedPageOpen) setMobileSavedPageOpen(false);
+                  if (mobileEventsPageOpen) setMobileEventsPageOpen(false);
+                  if (mobileSettingsSection) setMobileSettingsSection(null);
+                }}
+                className="flex items-center gap-1 text-[#8CA9C4] hover:text-[#6B8FA8] font-sans text-sm font-medium flex-shrink-0"
+                aria-label="Back to menu"
+              >
+                <ChevronLeftIcon className="h-5 w-5" strokeWidth={1.5} />
+                Back
+              </button>
+              <span className="text-[#1C1C28] font-sans text-sm font-medium truncate min-w-0">
+                {mobileAccountSection
+                  ? profileTabs.find((t) => t.id === mobileAccountSection)?.label ?? mobileAccountSection
+                  : mobileGiftingSection === 'One big wish'
+                    ? 'One Big Wish'
+                    : mobileGiftingSection === 'Group gifting'
+                      ? 'Group Gifting'
+                      : mobileConnectionsPageOpen
+                        ? 'Connections'
+                        : mobileSavedPageOpen
+                          ? 'Saved'
+                          : mobileEventsPageOpen
+                            ? 'Events'
+                            : mobileSettingsSection === 'Privacy & Data'
+                              ? 'Privacy and Data'
+                              : mobileSettingsSection ?? ''}
+              </span>
+            </div>
+          )}
           {activeSidebarItem === 'Dado Intelligence' ? (
-            <div className="min-h-screen w-full bg-[#E9EEF4] flex items-center justify-center py-16">
-              <div className="text-center max-w-lg mx-auto px-8">
+            <div className="min-h-screen w-full bg-[#E9EEF4] flex items-center justify-center px-6">
+              <div className="text-center max-w-lg mx-auto px-8 -mt-16">
                 <h2
                   className="text-3xl md:text-4xl font-normal italic text-[#1C1C28] mb-6"
                   style={{ fontFamily: "'Cormorant Garamond', serif" }}
@@ -169,42 +291,46 @@ export function ProfilePage() {
           ) : (
           <div className="max-w-4xl w-full">
             {activeSidebarItem === 'Me' &&
-            <div className="p-0">
-                {/* Page header */}
-                <div className="mb-6">
-                  <h2
-                    style={{
-                      fontFamily: "'Cormorant Garamond', serif"
-                    }}
-                    className="text-lg sm:text-xl font-normal text-[#1C1C28]">
-                    Account
-                  </h2>
-                  <p
-                    style={{
-                      fontFamily: "'Karla', sans-serif"
-                    }}
-                    className="text-sm text-[#8A8A8A] mt-1 font-normal">
-                    View your account details, address, payment details, and transactions
-                  </p>
-                </div>
+            <div className="px-6 py-4 sm:py-6">
+                {/* Page header — hidden when mobile account section page is open */}
+                {!mobileAccountSection && (
+                  <>
+                    <div className="mb-8 sm:mb-10">
+                      <h2
+                        style={{
+                          fontFamily: "'Cormorant Garamond', serif"
+                        }}
+                        className="text-lg sm:text-xl font-normal text-[#1C1C28]">
+                        Account
+                      </h2>
+                      <p
+                        style={{
+                          fontFamily: "'Karla', sans-serif"
+                        }}
+                        className="text-sm text-[#8A8A8A] mt-1 font-normal">
+                        View your account details, address, payment details, and transactions
+                      </p>
+                    </div>
 
-                {/* Tabs */}
-                <div className="flex gap-5 sm:gap-10 border-b border-[#D8CEC1] mb-0 overflow-x-auto scrollbar-hide pt-4">
-                  {profileTabs.map((tab) =>
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveProfileTab(tab.id)}
-                  className={`profile-tab relative px-5 sm:px-10 py-5 font-normal transition-colors whitespace-nowrap ${activeProfileTab === tab.id ? 'text-[#8CA9C4] border-b-2 border-[#8CA9C4] -mb-px' : 'text-[#A89582] hover:text-[#8CA9C4] border-b-2 border-transparent'}`}>
-
-                      {tab.label}
-                    </button>
+                    {/* Tabs */}
+                    <div className="flex gap-6 sm:gap-12 border-b border-[#D8CEC1] mb-0 overflow-x-auto scrollbar-hide pt-5">
+                      {profileTabs.map((tab) =>
+                        <button
+                          key={tab.id}
+                          onClick={() => setActiveProfileTab(tab.id)}
+                          className={`profile-tab relative px-6 sm:px-12 py-5 font-normal transition-colors whitespace-nowrap ${activeProfileTab === tab.id ? 'text-[#8CA9C4] border-b-2 border-[#8CA9C4] -mb-px' : 'text-[#A89582] hover:text-[#8CA9C4] border-b-2 border-transparent'}`}
+                        >
+                          {tab.label}
+                        </button>
+                      )}
+                    </div>
+                  </>
                 )}
-                </div>
 
                 {/* Tab Content */}
-                <div className="pt-0">
-                  {activeProfileTab === 'profile' &&
-                <div className="mt-5 sm:mt-7 p-4 sm:p-6 lg:p-8">
+                <div className={mobileAccountSection ? 'pt-0' : 'pt-6 sm:pt-8'}>
+                  {(activeProfileTab === 'profile' || mobileAccountSection === 'profile') &&
+                <div className="mt-6 sm:mt-8 p-5 sm:p-7 lg:p-10">
                       {isEditingProfile ?
                   <div className="-mt-4">
                     <ProfileForm
@@ -218,12 +344,12 @@ export function ProfilePage() {
 
                   <>
                           {/* Profile Card */}
-                          <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-6 mb-10 sm:mb-16">
+                          <div className="flex flex-row items-start justify-start gap-6 sm:gap-8 mb-10 sm:mb-20">
                             <div
-                        className="h-20 w-20 sm:h-[96px] sm:w-[96px] rounded-full bg-[#8CA9C4] flex items-center justify-center text-white text-xl sm:text-2xl font-medium tracking-wide flex-shrink-0 shadow-sm -mt-0 sm:-mt-2"
-                        style={{
-                          fontFamily: "'Cormorant Garamond', serif"
-                        }}>
+                              className="h-40 w-40 sm:h-[96px] sm:w-[96px] rounded-full bg-[#8CA9C4] flex items-center justify-center text-white text-lg sm:text-xl font-medium tracking-wide flex-shrink-0 shadow-sm mt-0 sm:-mt-2 leading-none"
+                              style={{
+                                fontFamily: "'Cormorant Garamond', serif"
+                              }}>
 
                               {profileData.fullName
                                 .split(' ')
@@ -233,7 +359,7 @@ export function ProfilePage() {
                                 .toUpperCase() || 'AJ'}
                             </div>
                             <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-3">
+                              <div className="flex items-center gap-4">
                                 <h3
                             style={{
                               fontFamily: "'Cormorant Garamond', serif"
@@ -278,8 +404,8 @@ export function ProfilePage() {
                           </div>
 
                           {/* Defaults Synopsis */}
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-4">
-                            <div className="py-5 border-t border-[#D8CEC1]/50">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
+                            <div className="py-6 border-t border-[#D8CEC1]/50">
                               <div className="flex items-start gap-5">
                                 <MapPinIcon
                                   className="h-5 w-5 text-[#8CA9C4] flex-shrink-0"
@@ -302,7 +428,7 @@ export function ProfilePage() {
                                 </div>
                               </div>
                             </div>
-                            <div className="py-5 border-t border-[#D8CEC1]/50">
+                            <div className="py-6 border-t border-[#D8CEC1]/50">
                               <div className="flex items-start gap-5">
                                 <PhoneIcon
                                   className="h-5 w-5 text-[#8CA9C4] flex-shrink-0"
@@ -321,7 +447,7 @@ export function ProfilePage() {
                                 </div>
                               </div>
                             </div>
-                            <div className="py-5 border-t border-[#D8CEC1]/50">
+                            <div className="py-6 border-t border-[#D8CEC1]/50">
                               <div className="flex items-start gap-5">
                                 <CreditCardIcon
                                   className="h-5 w-5 text-[#8CA9C4] flex-shrink-0"
@@ -341,7 +467,7 @@ export function ProfilePage() {
                                 </div>
                               </div>
                             </div>
-                            <div className="py-5 border-t border-[#D8CEC1]/50">
+                            <div className="py-6 border-t border-[#D8CEC1]/50">
                               <div className="flex items-start gap-5">
                                 <MailIcon
                                   className="h-5 w-5 text-[#8CA9C4] flex-shrink-0"
@@ -365,8 +491,8 @@ export function ProfilePage() {
                 }
 
                   {/* Account Details Tab — verified identity info */}
-                  {activeProfileTab === 'account' &&
-                <div className="mt-5 sm:mt-7 p-4 sm:p-6 lg:p-8">
+                  {(activeProfileTab === 'account' || mobileAccountSection === 'account') &&
+                <div className="mt-6 sm:mt-8 p-5 sm:p-7 lg:p-10">
                       {/* Legal Name */}
                       <div className="mb-20 w-full">
                         <div className="flex items-center gap-6 mb-1.5 w-full h-5">
@@ -406,8 +532,8 @@ export function ProfilePage() {
                 }
 
                   {/* Address Book Tab */}
-                  {activeProfileTab === 'address' &&
-                <div className="mt-5 sm:mt-7 p-4 sm:p-6 lg:p-8">
+                  {(activeProfileTab === 'address' || mobileAccountSection === 'address') &&
+                <div className="mt-6 sm:mt-8 p-5 sm:p-7 lg:p-10">
                 <AddressBookTab
                   addresses={sharedAddresses}
                   onAddressesChange={setSharedAddresses}
@@ -430,8 +556,8 @@ export function ProfilePage() {
                 }
 
                   {/* Payment Details Tab */}
-                  {activeProfileTab === 'payment' &&
-                <div className="mt-5 sm:mt-7 p-4 sm:p-6 lg:p-8">
+                  {(activeProfileTab === 'payment' || mobileAccountSection === 'payment') &&
+                <div className="mt-6 sm:mt-8 p-5 sm:p-7 lg:p-10">
                 <PaymentDetailsTab
                   sharedAddresses={billingAddresses}
                   onSharedAddressesChange={handleBillingAddressesChange}
@@ -456,8 +582,8 @@ export function ProfilePage() {
                 }
 
                   {/* Transaction History Tab */}
-                  {activeProfileTab === 'transactions' &&
-                <div className="mt-5 sm:mt-7 p-4 sm:p-6 lg:p-8">
+                  {(activeProfileTab === 'transactions' || mobileAccountSection === 'transactions') &&
+                <div className="mt-6 sm:mt-8 p-5 sm:p-7 lg:p-10">
                 <TransactionHistoryTab />
                 </div>
                 }
@@ -465,33 +591,180 @@ export function ProfilePage() {
               </div>
             }
 
-            {activeSidebarItem === 'Privacy & Data' &&
-            <div className="">
+            {/* Mobile/tablet only: standalone settings pages */}
+            {mobileSettingsSection === 'Privacy & Data' && (
+              <div className="md:hidden px-6 sm:px-8 py-2">
                 <PrivacySettingsTab />
               </div>
-            }
-            {activeSidebarItem === 'Preferences' &&
-            <div className="">
+            )}
+            {mobileSettingsSection === 'Preferences' && (
+              <div className="md:hidden px-6 sm:px-8 py-2">
                 <PreferencesTab />
               </div>
-            }
-            {activeSidebarItem === 'My Gifting' &&
-            <div className="">
+            )}
+
+            {!mobileSettingsSection && activeSidebarItem === 'Privacy & Data' && (
+              <div className="px-6 py-4 sm:py-6">
+                <PrivacySettingsTab />
+              </div>
+            )}
+            {!mobileSettingsSection && activeSidebarItem === 'Preferences' && (
+              <div className="px-6 py-4 sm:py-6">
+                <PreferencesTab />
+              </div>
+            )}
+            {activeSidebarItem === 'My Gifting' && (
+              <div className="px-6 py-4 sm:py-6">
+                <div className="mb-8 sm:mb-10">
+                  <h2
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    className="text-lg sm:text-xl font-normal text-[#1C1C28]"
+                  >
+                    My Gifting
+                  </h2>
+                  <p
+                    style={{ fontFamily: "'Karla', sans-serif" }}
+                    className="text-sm text-[#8A8A8A] mt-1 font-normal"
+                  >
+                    Your gifting dashboard and lists
+                  </p>
+                </div>
                 <MyGiftingTab onNavigateToDashboard={() => setActiveSidebarItem('My Gifting')} />
               </div>
-            }
-            {activeSidebarItem === 'Connections' &&
-            <div className="">
+            )}
+            {/* Mobile/tablet only: standalone One Big Wish or Group Gifting page (no tabs) */}
+            {mobileGiftingSection && (
+              <div className="md:hidden px-4 py-5 sm:py-6 sm:px-6 max-w-2xl mx-auto">
+                {mobileGiftingSection === 'One big wish' && (
+                  <MyGiftingTab
+                    onNavigateToDashboard={() => setMobileGiftingSection(null)}
+                    hideTopTabs
+                    forceTab="wishes"
+                  />
+                )}
+                {mobileGiftingSection === 'Group gifting' && (
+                  <MyGiftingTab
+                    onNavigateToDashboard={() => setMobileGiftingSection(null)}
+                    hideTopTabs
+                    forceTab="group-gifts"
+                  />
+                )}
+              </div>
+            )}
+            {/* Desktop (and mobile when not in standalone gifting view): One big wish / Group gifting with tabs */}
+            {!mobileGiftingSection && activeSidebarItem === 'One big wish' && (
+              <div className="px-6 py-4 sm:py-6">
+                <div className="mb-8 sm:mb-10">
+                  <h2
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    className="text-lg sm:text-xl font-normal text-[#1C1C28]"
+                  >
+                    One Big Wish
+                  </h2>
+                  <p
+                    style={{ fontFamily: "'Karla', sans-serif" }}
+                    className="text-sm text-[#8A8A8A] mt-1 font-normal"
+                  >
+                    Create and share one standout wish for your celebrations
+                  </p>
+                </div>
+                <MyGiftingTab onNavigateToDashboard={() => setActiveSidebarItem('My Gifting')} />
+              </div>
+            )}
+            {!mobileGiftingSection && activeSidebarItem === 'Group gifting' && (
+              <div className="px-6 py-4 sm:py-6">
+                <div className="mb-8 sm:mb-10">
+                  <h2
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    className="text-lg sm:text-xl font-normal text-[#1C1C28]"
+                  >
+                    Group Gifting
+                  </h2>
+                  <p
+                    style={{ fontFamily: "'Karla', sans-serif" }}
+                    className="text-sm text-[#8A8A8A] mt-1 font-normal"
+                  >
+                    Collaborate with others to give the perfect gift together
+                  </p>
+                </div>
+                <MyGiftingTab onNavigateToDashboard={() => setActiveSidebarItem('My Gifting')} />
+              </div>
+            )}
+            {/* Mobile/tablet only: standalone Connections page */}
+            {mobileConnectionsPageOpen && (
+              <div className="md:hidden">
                 <ConnectionsTab />
               </div>
-            }
-            {activeSidebarItem === 'Saved' &&
-            <div className="">
+            )}
+            {/* Desktop (and mobile when not in standalone connections view): Connections with header */}
+            {activeSidebarItem === 'Connections' && (!mobileConnectionsPageOpen || isDesktop) && (
+              <div className="px-6 py-4 sm:py-6">
+                <div className="mb-8 sm:mb-10">
+                  <h2
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    className="text-lg sm:text-xl font-normal text-[#1C1C28]"
+                  >
+                    Connections
+                  </h2>
+                  <p
+                    style={{ fontFamily: "'Karla', sans-serif" }}
+                    className="text-sm text-[#8A8A8A] mt-1 font-normal"
+                  >
+                    People you're connected with
+                  </p>
+                </div>
+                <ConnectionsTab />
+              </div>
+            )}
+
+            {/* Mobile/tablet only: standalone Saved page */}
+            {mobileSavedPageOpen && (
+              <div className="md:hidden px-4 py-2">
                 <FavoritesTab />
               </div>
-            }
-            {activeSidebarItem === 'Events' && (
-              <div className="">
+            )}
+
+            {/* Mobile/tablet only: standalone Events page */}
+            {mobileEventsPageOpen && (
+              <div className="md:hidden px-4 py-2">
+                <CalendarTab />
+              </div>
+            )}
+            {!mobileSavedPageOpen && activeSidebarItem === 'Saved' && (
+              <div className="px-6 py-4 sm:py-6">
+                <div className="mb-8 sm:mb-10">
+                  <h2
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    className="text-lg sm:text-xl font-normal text-[#1C1C28]"
+                  >
+                    Saved
+                  </h2>
+                  <p
+                    style={{ fontFamily: "'Karla', sans-serif" }}
+                    className="text-sm text-[#8A8A8A] mt-1 font-normal"
+                  >
+                    Items and lists you've saved
+                  </p>
+                </div>
+                <FavoritesTab />
+              </div>
+            )}
+            {!mobileEventsPageOpen && activeSidebarItem === 'Events' && (
+              <div className="px-6 py-4 sm:py-6">
+                <div className="mb-8 sm:mb-10">
+                  <h2
+                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    className="text-lg sm:text-xl font-normal text-[#1C1C28]"
+                  >
+                    Events
+                  </h2>
+                  <p
+                    style={{ fontFamily: "'Karla', sans-serif" }}
+                    className="text-sm text-[#8A8A8A] mt-1 font-normal"
+                  >
+                    Your events and gift occasions
+                  </p>
+                </div>
                 <CalendarTab />
               </div>
             )}

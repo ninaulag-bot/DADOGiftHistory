@@ -65,7 +65,7 @@
   }
   .profile-tab {
     font-family: 'Karla', sans-serif;
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 400;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -90,5 +90,11 @@
   .saved-popup-close {
     border: none !important;
     box-shadow: none !important;
+  }
+  /* Prevent text overlap on mobile/tablet: use on flex children that contain text */
+  .text-overflow-ellipsis {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }

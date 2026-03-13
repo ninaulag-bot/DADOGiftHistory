@@ -95,7 +95,7 @@ export function ProfileForm({
 
         {/* Avatar Section */}
         <div className="flex flex-col sm:flex-row sm:items-start gap-6 mb-8 sm:mb-10">
-          <div className="flex items-center gap-4 sm:gap-5">
+          <div className="flex items-center" style={{ gap: '10px' }}>
             <div
               className="h-[75px] w-[75px] rounded-full bg-[#8CA9C4] flex items-center justify-center text-white text-xl font-medium tracking-wide flex-shrink-0 overflow-hidden">
               {avatarUrl ? (

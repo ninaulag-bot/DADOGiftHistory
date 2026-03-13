@@ -81,7 +81,7 @@ export function UploadPhotoModal({
             <div className="w-48 h-48 rounded-full bg-[#8CA9C4]/20 flex items-center justify-center">
               <ImageIcon className="h-28 w-28 text-[#8CA9C4]" strokeWidth={1.5} />
             </div>
-            <p className="text-sm text-[#5A5A5A] text-center whitespace-nowrap">
+            <p className="text-[14px] text-[#5A5A5A] text-center max-w-[280px] px-4">
               Choose a photo from your device. JPG, PNG or GIF. Max 5MB.
             </p>
           </div>
@@ -90,8 +90,8 @@ export function UploadPhotoModal({
             <button
               type="button"
               onClick={handleChooseFile}
-              className="flex items-center justify-center gap-2 rounded-none px-[32px] py-[8px] bg-[#1A2530] hover:bg-[#2a3540] text-white font-sans font-normal uppercase tracking-[2px] text-[14px] transition-colors whitespace-nowrap w-full">
-              <Upload className="h-4 w-4" />
+              className="flex items-center justify-center gap-[20px] rounded-none px-[32px] py-[10px] bg-[#1A2530] hover:bg-[#2a3540] text-white font-sans font-normal uppercase tracking-[2px] text-[12px] transition-colors whitespace-nowrap w-full">
+              <Upload className="h-5 w-5" />
               Choose from device
             </button>
           </div>
