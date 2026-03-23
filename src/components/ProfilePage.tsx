@@ -344,7 +344,7 @@ export function ProfilePage() {
 
                   <>
                           {/* Profile Card */}
-                          <div className="flex flex-row items-start justify-start gap-6 sm:gap-8 mb-10 sm:mb-20">
+                          <div className="flex flex-row items-start justify-start gap-14 sm:gap-16 mb-10 sm:mb-20">
                             <div
                               className="h-40 w-40 sm:h-[96px] sm:w-[96px] rounded-full bg-[#8CA9C4] flex items-center justify-center text-white text-lg sm:text-xl font-medium tracking-wide flex-shrink-0 shadow-sm mt-0 sm:-mt-2 leading-none"
                               style={{

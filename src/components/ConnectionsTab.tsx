@@ -690,21 +690,6 @@ export function ConnectionsTab() {
           </div>
         </div>
 
-        {/* Title */}
-        <div className="mb-8 sm:mb-6">
-          <h2
-            style={{
-              fontFamily: "'Cormorant Garamond', serif"
-            }}
-            className="text-lg sm:text-xl font-medium text-[#1C1C28]">
-
-            Connections
-          </h2>
-          <p className="text-sm text-[#8A8A8A] mt-1">
-            Your gifting relationships
-          </p>
-        </div>
-
         {/* Tabs + Sort */}
         <div className="flex flex-row items-center justify-between gap-4 mb-8 flex-wrap md:border-b md:border-[#D8CEC1] pb-4 md:pb-0">
           {/* Mobile/tablet: filter dropdown */}

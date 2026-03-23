@@ -207,7 +207,7 @@ export function MyGiftingTab({
                     />
                   </div>
                 ) : (
-                  <div className="inline-flex items-center border border-[#D8CEC1] rounded-none p-0.5 sm:p-1 gap-0.5 sm:gap-1 bg-[#F5F3EF] min-w-0 flex-1 flex-wrap sm:flex-nowrap h-[36px] sm:h-[40px]">
+                  <div className="inline-flex w-fit shrink-0 items-center border border-[#D8CEC1] rounded-none p-0.5 sm:p-1 gap-0.5 sm:gap-1 bg-[#F5F3EF] flex-wrap sm:flex-nowrap h-[36px] sm:h-[40px]">
                     <button
                       onClick={() => setWishSubTab('organized')}
                       className={`profile-tab h-full flex items-center uppercase transition-colors rounded-none flex-shrink-0 px-3 sm:px-5 text-xs sm:text-[12px] tracking-[1.5px] sm:tracking-[2px] ${wishSubTab === 'organized' ? 'bg-[#1A2530] text-white font-medium shadow-sm border border-[#1A2530]' : 'bg-transparent text-[#8A8A8A] hover:text-[#1C1C28] font-normal'}`}>
